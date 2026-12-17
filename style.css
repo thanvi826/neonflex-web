@@ -188,3 +188,12 @@ audio{max-width:100%;}
 .set-row .chev{color:#8f86ad;font-size:22px;}
 .set-row input[type=checkbox]{width:20px;height:20px;accent-color:#c040ff;}
 .logout-btn{display:block;width:calc(100% - 28px);margin:16px 14px 6px;height:52px;border:0;border-radius:14px;background:linear-gradient(90deg,#7b2ff7,#5b3cff);color:#fff;font-size:16px;font-weight:700;}
+
+/* ===== PIPE PUZZLE FIX ===== */
+.board .cell{position:relative;overflow:hidden;cursor:pointer;aspect-ratio:1/1;border-radius:8px;background:#130d2a;border:1px solid #2c2050;transition:border-color .3s,box-shadow .3s;}
+.board .cell.lit{border-color:#c040ff;box-shadow:0 0 10px #c040ff77;}
+.board .cell.src{border-color:#3ba7ff;}
+.board .cell.end{border-color:#ff3fd0;}
+.board .p{position:absolute;background:#3a2b66;transition:background .3s,box-shadow .3s;}
+.board .cell.lit .p{background:linear-gradient(90deg,#8a2be2,#ff3fd0);box-shadow:0 0 8px #c040ff;}
+.badge.armed{border-color:#ff3fd0;color:#ff8ce8;box-shadow:0 0 22px #ff3fd0;}
