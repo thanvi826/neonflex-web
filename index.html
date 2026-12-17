@@ -91,32 +91,63 @@
     </div>
   </section>
 
-  <!-- HOME (Chats / Search / Settings) -->
+  <!-- HOME (Chats / Updates / Calls / Settings) -->
   <section id="home" class="screen">
     <header class="top">
       <h2>NeonFlex</h2>
     </header>
 
+    <!-- CHATS: search sabse upar -->
     <div id="tab-chats" class="tab active">
-      <div id="chatList" class="list"></div>
-    </div>
-
-    <div id="tab-search" class="tab">
       <div class="search-box">
         <input id="searchInput" type="text" placeholder="Username se search karein">
         <button id="searchBtn" class="icon-btn">🔍</button>
       </div>
       <div id="searchResults" class="list"></div>
+      <div id="chatList" class="list"></div>
+      <p class="about">Chat ko dabakar rakhein for options</p>
     </div>
 
+    <!-- purana search tab (khali, sirf compatibility ke liye) -->
+    <div id="tab-search" class="tab"></div>
+
+    <!-- UPDATES (abhi placeholder) -->
+    <div id="tab-updates" class="tab">
+      <div class="list">
+        <p class="about">Updates (status) jaldi aayega</p>
+      </div>
+    </div>
+
+    <!-- CALLS (abhi placeholder) -->
+    <div id="tab-calls" class="tab">
+      <div class="list">
+        <p class="about">Call karne ke liye chat kholein aur 📞 dabayein</p>
+      </div>
+    </div>
+
+    <!-- SETTINGS -->
     <div id="tab-settings" class="tab">
-      <div class="profile card">
-        <div class="avatar">N</div>
+      <div class="profile card" id="myCard">
+        <div class="avatar" id="myAvatar">N</div>
         <div>
           <b id="myName">User</b>
           <p id="myUser">@username</p>
+          <p id="myAbout" class="about-line">About abhi khali hai</p>
         </div>
       </div>
+
+      <button id="editProfBtn" class="row">✏️ Profile edit karein (photo, naam, about)</button>
+
+      <div id="editBox" class="card edit-box hidden">
+        <label>Naam</label>
+        <input id="profName" type="text" maxlength="60" placeholder="Aapka naam">
+        <label>About</label>
+        <textarea id="profAbout" maxlength="200" placeholder="Apne baare me likhein"></textarea>
+        <label>Profile photo</label>
+        <input id="profPhoto" type="file" accept="image/*">
+        <button id="saveProfBtn" class="grad-btn">Save</button>
+      </div>
+
       <div class="list">
         <label class="row">Sound effects
           <input id="setSfx" type="checkbox" checked>
@@ -131,7 +162,8 @@
 
     <nav class="bottom-nav">
       <button class="nav-btn active" data-tab="tab-chats"><span class="ic">💬</span><span>Chats</span></button>
-      <button class="nav-btn" data-tab="tab-search"><span class="ic">🔍</span><span>Search</span></button>
+      <button class="nav-btn" data-tab="tab-updates"><span class="ic">🔄</span><span>Updates</span></button>
+      <button class="nav-btn" data-tab="tab-calls"><span class="ic">📞</span><span>Calls</span></button>
       <button class="nav-btn" data-tab="tab-settings"><span class="ic">⚙️</span><span>Settings</span></button>
     </nav>
   </section>
@@ -140,11 +172,11 @@
   <section id="chat" class="screen">
     <header class="top">
       <button id="chatBack" class="icon-btn">←</button>
-      <div class="peer">
+      <div class="peer" id="peerBox">
         <div id="chatAvatar" class="avatar sm">?</div>
         <div>
           <b id="chatTitle">Chat</b>
-          <<p class="online" id="peerStatus"></p>
+          <p class="online" id="peerStatus"></p>
         </div>
       </div>
     </header>
@@ -152,6 +184,25 @@
     <div class="composer">
       <input id="msgInput" type="text" placeholder="Message likhein">
       <button id="sendBtn" class="send-btn">➤</button>
+    </div>
+  </section>
+
+  <!-- DUSRE USER KI PROFILE -->
+  <section id="profile" class="screen">
+    <header class="top">
+      <button id="profBack" class="icon-btn">←</button>
+      <h2>Profile</h2>
+    </header>
+    <div class="pv-avatar" id="pvAvatar">?</div>
+    <p class="pv-name" id="pvName">Name</p>
+    <p class="pv-user" id="pvUser">@username</p>
+    <div class="pv-box">
+      <small>About</small>
+      <span id="pvAbout"></span>
+    </div>
+    <div class="pv-box">
+      <small>Status</small>
+      <span id="pvStatus"></span>
     </div>
   </section>
 
@@ -178,5 +229,6 @@
   <script src="presence.js"></script>
   <script src="media.js?v=2"></script>
   <script src="ticks.js"></script>
+  <script src="profile.js?v=1"></script>
 </body>
-  </html>
+          </html>
