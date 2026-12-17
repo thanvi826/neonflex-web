@@ -25,7 +25,7 @@
     <header class="game-head">
       <div>
         <h2>NeonFlex Puzzle</h2>
-        <p id="levelInfo">Level 1 / 4×4</p>
+        <p id="levelInfo">Level 1 / 7×7</p>
       </div>
       <button id="levelBadge" class="badge">Lv 1</button>
     </header>
@@ -154,11 +154,11 @@
           <div><b>Profile edit karein</b><small>Photo, naam, about</small></div>
           <span class="chev">›</span>
         </button>
-        <div class="set-row" data-ic="👤">
+        <div id="accountRow" class="set-row" data-ic="👤">
           <div><b>Account</b><small>Privacy, Security</small></div>
           <span class="chev">›</span>
         </div>
-        <div class="set-row" data-ic="💬">
+        <div id="chatsRow" class="set-row" data-ic="💬">
           <div><b>Chats</b><small>Theme, Wallpaper</small></div>
           <span class="chev">›</span>
         </div>
@@ -174,8 +174,8 @@
           <div><b>Storage and Data</b><small>Network Usage</small></div>
           <span class="chev">›</span>
         </div>
-        <div class="set-row" data-ic="❓">
-          <div><b>Help</b><small>FAQ, Support</small></div>
+        <div id="helpRow" class="set-row" data-ic="❓">
+          <div><b>Help</b><small>Manual, FAQ</small></div>
           <span class="chev">›</span>
         </div>
         <div class="set-row" data-ic="ℹ️">
@@ -270,6 +270,7 @@
   <script src="media.js?v=2"></script>
   <script src="ticks.js"></script>
   <script src="profile.js?v=1"></script>
+  <script src="settings.js?v=1"></script>
 
   <script>
     // Tabs badalne ke liye (top tabs aur Settings ke back button ke liye)
@@ -282,21 +283,5 @@
       });
     }
   </script>
-
-  <!-- CHECK (ye baad me hata denge) -->
-  <script>
-    function ok(f) { try { return f() ? 'OK' : 'NO'; } catch (e) { return 'NO'; } }
-    setTimeout(function () {
-      var active = document.querySelector('.screen.active');
-      var d = document.createElement('div');
-      d.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:99999;background:#111;color:#0f0;padding:8px;font-size:12px;word-break:break-all;';
-      d.textContent = 'Appwrite:' + ok(function(){ return typeof Appwrite !== 'undefined'; }) +
-        ' CFG:' + ok(function(){ return typeof CFG !== 'undefined'; }) +
-        ' Sound:' + ok(function(){ return typeof Sound !== 'undefined'; }) +
-        ' Game:' + ok(function(){ return typeof Game !== 'undefined'; }) +
-        ' Screen:' + (active ? active.id : 'koi nahi');
-      document.body.appendChild(d);
-    }, 2000);
-  </script>
 </body>
-  </html>
+        </html>
