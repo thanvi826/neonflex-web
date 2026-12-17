@@ -4,6 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>NeonFlex</title>
+  <script>
+  window.onerror = function (msg, src, line) {
+    var d = document.createElement('div');
+    d.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:99999;background:#600;color:#fff;padding:12px;font-size:13px;word-break:break-all;';
+    d.textContent = 'ERROR: ' + msg + ' (file: ' + src + ', line: ' + line + ')';
+    (document.body || document.documentElement).appendChild(d);
+  };
+  window.onunhandledrejection = function (e) {
+    var d = document.createElement('div');
+    d.style.cssText = 'position:fixed;top:60px;left:0;right:0;z-index:99999;background:#600;color:#fff;padding:12px;font-size:13px;word-break:break-all;';
+    d.textContent = 'ERROR: ' + (e.reason && e.reason.message ? e.reason.message : e.reason);
+    (document.body || document.documentElement).appendChild(d);
+  };
+  </script>
   <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
