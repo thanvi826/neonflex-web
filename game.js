@@ -15,7 +15,7 @@ const Game = (() => {
 
   let board, badge, levelInfo, timerEl, movesEl, toastEl;
   let onSecretCb = null;
-  let level = 1, n = 4, moves = 0, timeLeft = TIME_LIMIT;
+  let level = 1, n = 7, moves = 0, timeLeft = TIME_LIMIT;
   let base = [];   // har tile ka asli pipe layout [up, right, down, left]
   let turns = [];  // har tile ko kitni baar ghumaya gaya
   let cells = [], wraps = [];
@@ -162,7 +162,7 @@ const Game = (() => {
   }
 
   function buildLevel() {
-    n = Math.min(4 + Math.floor((level - 1) / 2), 8);
+    n = Math.min(7 + Math.floor((level - 1) / 2), 9);
     let conn, s;
     for (let t = 0; t < 50; t++) {
       conn = makeTree(n);
