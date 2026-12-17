@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>NeonFlex</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
@@ -91,34 +91,42 @@
     </div>
   </section>
 
-  <!-- HOME (Chats / Updates / Calls / Settings) -->
+  <!-- HOME -->
   <section id="home" class="screen">
-    <header class="top">
+    <header class="top home-top">
       <h2>NeonFlex</h2>
+      <button class="icon-btn" onclick="document.getElementById('searchInput').focus()">🔍</button>
+      <button class="icon-btn" onclick="alert('Menu jaldi aayega')">⋮</button>
     </header>
 
-    <!-- CHATS: search sabse upar -->
+    <!-- CHATS -->
     <div id="tab-chats" class="tab active">
+      <div class="top-tabs">
+        <span class="top-tab active">Chats</span>
+        <span class="top-tab" onclick="showTab('tab-updates')">Status</span>
+        <span class="top-tab" onclick="showTab('tab-calls')">Calls</span>
+      </div>
       <div class="search-box">
         <input id="searchInput" type="text" placeholder="Username se search karein">
         <button id="searchBtn" class="icon-btn">🔍</button>
       </div>
       <div id="searchResults" class="list"></div>
       <div id="chatList" class="list"></div>
-      <p class="about">Chat ko dabakar rakhein for options</p>
+      <p class="about">Tap and hold a chat for more options</p>
+      <button class="fab" onclick="document.getElementById('searchInput').focus()">💬</button>
     </div>
 
-    <!-- purana search tab (khali, sirf compatibility ke liye) -->
+    <!-- purana search tab (khali, compatibility ke liye) -->
     <div id="tab-search" class="tab"></div>
 
-    <!-- UPDATES (abhi placeholder) -->
+    <!-- UPDATES (placeholder) -->
     <div id="tab-updates" class="tab">
       <div class="list">
-        <p class="about">Updates (status) jaldi aayega</p>
+        <p class="about">Status / Updates jaldi aayega</p>
       </div>
     </div>
 
-    <!-- CALLS (abhi placeholder) -->
+    <!-- CALLS (placeholder) -->
     <div id="tab-calls" class="tab">
       <div class="list">
         <p class="about">Call karne ke liye chat kholein aur 📞 dabayein</p>
@@ -127,6 +135,11 @@
 
     <!-- SETTINGS -->
     <div id="tab-settings" class="tab">
+      <header class="top">
+        <button class="icon-btn" onclick="showTab('tab-chats')">←</button>
+        <h2>Settings</h2>
+      </header>
+
       <div class="profile card" id="myCard">
         <div class="avatar" id="myAvatar">N</div>
         <div>
@@ -136,7 +149,40 @@
         </div>
       </div>
 
-      <button id="editProfBtn" class="row">✏️ Profile edit karein (photo, naam, about)</button>
+      <div class="set-list">
+        <button id="editProfBtn" class="set-row" data-ic="✏️">
+          <div><b>Profile edit karein</b><small>Photo, naam, about</small></div>
+          <span class="chev">›</span>
+        </button>
+        <div class="set-row" data-ic="👤">
+          <div><b>Account</b><small>Privacy, Security</small></div>
+          <span class="chev">›</span>
+        </div>
+        <div class="set-row" data-ic="💬">
+          <div><b>Chats</b><small>Theme, Wallpaper</small></div>
+          <span class="chev">›</span>
+        </div>
+        <label class="set-row" data-ic="🔔">
+          <div><b>Sound effects</b><small>Click aur success sound</small></div>
+          <input id="setSfx" type="checkbox" checked>
+        </label>
+        <label class="set-row" data-ic="🔊">
+          <div><b>Message padh kar sunao</b><small>Speech (text-to-speech)</small></div>
+          <input id="setSpeak" type="checkbox">
+        </label>
+        <div class="set-row" data-ic="💾">
+          <div><b>Storage and Data</b><small>Network Usage</small></div>
+          <span class="chev">›</span>
+        </div>
+        <div class="set-row" data-ic="❓">
+          <div><b>Help</b><small>FAQ, Support</small></div>
+          <span class="chev">›</span>
+        </div>
+        <div class="set-row" data-ic="ℹ️">
+          <div><b>About</b><small>NeonFlex v2.0</small></div>
+          <span class="chev">›</span>
+        </div>
+      </div>
 
       <div id="editBox" class="card edit-box hidden">
         <label>Naam</label>
@@ -148,21 +194,13 @@
         <button id="saveProfBtn" class="grad-btn">Save</button>
       </div>
 
-      <div class="list">
-        <label class="row">Sound effects
-          <input id="setSfx" type="checkbox" checked>
-        </label>
-        <label class="row">Message padh kar sunao (speech)
-          <input id="setSpeak" type="checkbox">
-        </label>
-        <button id="logoutBtn" class="row danger">Log Out</button>
-      </div>
+      <button id="logoutBtn" class="logout-btn">⎋ Log Out</button>
       <p class="about">About NeonFlex v2.0</p>
     </div>
 
     <nav class="bottom-nav">
       <button class="nav-btn active" data-tab="tab-chats"><span class="ic">💬</span><span>Chats</span></button>
-      <button class="nav-btn" data-tab="tab-updates"><span class="ic">🔄</span><span>Updates</span></button>
+      <button class="nav-btn" data-tab="tab-updates"><span class="ic">♨️</span><span>Updates</span></button>
       <button class="nav-btn" data-tab="tab-calls"><span class="ic">📞</span><span>Calls</span></button>
       <button class="nav-btn" data-tab="tab-settings"><span class="ic">⚙️</span><span>Settings</span></button>
     </nav>
@@ -179,10 +217,12 @@
           <p class="online" id="peerStatus"></p>
         </div>
       </div>
+      <button class="icon-btn" onclick="alert('Video call abhi nahi hai, sirf voice call hai')">📹</button>
+      <button class="icon-btn" onclick="alert('Menu jaldi aayega')">⋮</button>
     </header>
     <div id="messages" class="messages"></div>
     <div class="composer">
-      <input id="msgInput" type="text" placeholder="Message likhein">
+      <input id="msgInput" type="text" placeholder="Message">
       <button id="sendBtn" class="send-btn">➤</button>
     </div>
   </section>
@@ -216,19 +256,4 @@
   <!-- TOAST -->
   <div id="toast" class="toast hidden"></div>
 
-  <!-- WATERMARK (hamesha bottom par) -->
-  <footer class="watermark">Powered by AYN ❤</footer>
-
-  <!-- SCRIPTS (ye order zaroori hai) -->
-  <script src="https://cdn.jsdelivr.net/npm/appwrite@16.0.0/dist/iife/sdk.js"></script>
-  <script src="config.js"></script>
-  <script src="sound.js"></script>
-  <script src="game.js"></script>
-  <script src="call.js"></script>
-  <script src="app.js"></script>
-  <script src="presence.js"></script>
-  <script src="media.js?v=2"></script>
-  <script src="ticks.js"></script>
-  <script src="profile.js?v=1"></script>
-</body>
-          </html>
+  <!-- WATERMARK (hamesha bottom 
