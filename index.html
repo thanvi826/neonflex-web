@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>NeonFlex</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- SPLASH -->
+  <section id="splash" class="screen active">
+    <div class="logo-wrap">
+      <div class="crown">👑</div>
+      <div class="neon-logo">💬</div>
+    </div>
+    <h1 class="brand">NeonFlex</h1>
+    <p class="tag">Chat • Play • Connect</p>
+    <div class="loader"><span></span></div>
+    <p class="small">Powered by AYN ❤</p>
+  </section>
+
+  <!-- PIPE PUZZLE GAME -->
+  <section id="game" class="screen">
+    <header class="game-head">
+      <div>
+        <h2>NeonFlex Puzzle</h2>
+        <p id="levelInfo">Level 1 / 4×4</p>
+      </div>
+      <button id="levelBadge" class="badge">Lv 1</button>
+    </header>
+    <div class="stats">
+      <span>⏱ <b id="timer">02:00</b></span>
+      <span>Moves <b id="moves">0</b></span>
+    </div>
+    <div id="board" class="board"></div>
+    <p class="hint">Pipes ghumakar bijli ko connect karo</p>
+  </section>
+
+  <!-- LOGIN -->
+  <section id="login" class="screen">
+    <div class="auth-top">
+      <div class="crown">👑</div>
+      <div class="neon-logo">💬</div>
+      <h1 class="brand">NeonFlex</h1>
+    </div>
+    <div class="card">
+      <input id="loginUser" type="text" placeholder="Username">
+      <input id="loginPass" type="password" placeholder="Password">
+      <button id="loginBtn" class="grad-btn">Login</button>
+      <div class="or"><span>OR</span></div>
+      <button id="googleBtn" class="google-btn">Continue with Google</button>
+    </div>
+    <p class="switch">Don't have an account? <a id="goSignup">Sign Up</a></p>
+  </section>
+
+  <!-- SIGN UP (4 steps) -->
+  <section id="signup" class="screen">
+    <header class="top">
+      <button id="signBack" class="icon-btn">←</button>
+      <h2>Create account</h2>
+    </header>
+    <div class="card">
+
+      <div id="step-email" class="step active">
+        <label>Gmail address</label>
+        <input id="signEmail" type="email" placeholder="you@gmail.com">
+        <button id="sendOtpBtn" class="grad-btn">Send OTP</button>
+      </div>
+
+      <div id="step-otp" class="step">
+        <p class="note">6-digit code aapke Gmail par bheja gaya hai</p>
+        <input id="otpInput" type="text" inputmode="numeric" maxlength="6" placeholder="123456">
+        <button id="verifyOtpBtn" class="grad-btn">Verify</button>
+        <button id="resendOtpBtn" class="link-btn">Resend OTP</button>
+      </div>
+
+      <div id="step-user" class="step">
+        <label>Username</label>
+        <input id="signUsername" type="text" maxlength="20" placeholder="a-z, 0-9, _ (3 se 20)">
+        <button id="checkUserBtn" class="grad-btn">Next</button>
+      </div>
+
+      <div id="step-pass" class="step">
+        <label>Password</label>
+        <input id="signPass" type="password" placeholder="Password (kam se kam 8)">
+        <input id="signPass2" type="password" placeholder="Confirm Password">
+        <button id="finishBtn" class="grad-btn">Sign Up</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- HOME (Chats / Search / Settings) -->
+  <section id="home" class="screen">
+    <header class="top">
+      <h2>NeonFlex</h2>
+    </header>
+
+    <div id="tab-chats" class="tab active">
+      <div id="chatList" class="list"></div>
+    </div>
+
+    <div id="tab-search" class="tab">
+      <div class="search-box">
+        <input id="searchInput" type="text" placeholder="Username se search karein">
+        <button id="searchBtn" class="icon-btn">🔍</button>
+      </div>
+      <div id="searchResults" class="list"></div>
+    </div>
+
+    <div id="tab-settings" class="tab">
+      <div class="profile card">
+        <div class="avatar">N</div>
+        <div>
+          <b id="myName">User</b>
+          <p id="myUser">@username</p>
+        </div>
+      </div>
+      <div class="list">
+        <label class="row">Sound effects
+          <input id="setSfx" type="checkbox" checked>
+        </label>
+        <label class="row">Message padh kar sunao (speech)
+          <input id="setSpeak" type="checkbox">
+        </label>
+        <button id="logoutBtn" class="row danger">Log Out</button>
+      </div>
+      <p class="about">About NeonFlex v2.0</p>
+    </div>
+
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-tab="tab-chats"><span class="ic">💬</span><span>Chats</span></button>
+      <button class="nav-btn" data-tab="tab-search"><span class="ic">🔍</span><span>Search</span></button>
+      <button class="nav-btn" data-tab="tab-settings"><span class="ic">⚙️</span><span>Settings</span></button>
+    </nav>
+  </section>
+
+  <!-- CHAT -->
+  <section id="chat" class="screen">
+    <header class="top">
+      <button id="chatBack" class="icon-btn">←</button>
+      <div class="peer">
+        <div id="chatAvatar" class="avatar sm">?</div>
+        <div>
+          <b id="chatTitle">Chat</b>
+          <p class="online">online</p>
+        </div>
+      </div>
+    </header>
+    <div id="messages" class="messages"></div>
+    <div class="composer">
+      <input id="msgInput" type="text" placeholder="Message likhein">
+      <button id="sendBtn" class="send-btn">➤</button>
+    </div>
+  </section>
+
+  <!-- UNLOCK ANIMATION OVERLAY -->
+  <div id="unlockOverlay" class="overlay hidden">
+    <div class="rings"><span></span><span></span><span></span></div>
+    <h2 class="unlock-title">Unlocked!</h2>
+    <p>Login page khul raha hai...</p>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- WATERMARK (hamesha bottom par) -->
+  <footer class="watermark">Powered by AYN ❤</footer>
+
+  <!-- SCRIPTS (ye order zaroori hai) -->
+  <script src="https://cdn.jsdelivr.net/npm/appwrite@16.0.0/dist/iife/sdk.js"></script>
+  <script src="config.js"></script>
+  <script src="sound.js"></script>
+  <script src="game.js"></script>
+  <script src="app.js"></script>
+</body>
+  </html>
