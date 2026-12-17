@@ -131,3 +131,60 @@ audio{max-width:100%;}
 
 @keyframes spin{to{transform:rotate(360deg);}}
 @keyframes ring{from{transform:scale(.3);opacity:1;}to{transform:scale(1.4);opacity:0;}}
+
+/* ===== NeonFlex v4 - reference look (Part 1) ===== */
+.screen{background:linear-gradient(180deg,#140a2a 0%,#0a0616 60%,#07040f 100%);}
+
+/* HOME HEADER */
+.home-top{padding:14px 10px 4px 18px;}
+.home-top h2{font-size:26px;font-weight:800;}
+.home-top .icon-btn{font-size:22px;color:#e6dcff;}
+
+/* TOP TABS (Chats / Status / Calls) */
+.top-tabs{display:flex;margin:0 6px;border-bottom:1px solid #2a1d4d;}
+.top-tab{flex:1;text-align:center;padding:12px 0 10px;color:#8f86ad;font-size:15px;font-weight:600;cursor:pointer;position:relative;}
+.top-tab.active{color:#fff;}
+.top-tab.active::after{content:"";position:absolute;left:14%;right:14%;bottom:-1px;height:3px;border-radius:3px;background:linear-gradient(90deg,#8a2be2,#ff3fd0);box-shadow:0 0 10px #c040ff;}
+
+/* SEARCH */
+.search-box{background:#1a1230;border:1px solid #2a1d4d;border-radius:24px;margin:12px 14px;}
+
+/* CHAT LIST */
+.list > div{padding:14px 16px;border-bottom:1px solid #1a1230;}
+
+/* FLOATING BUTTON (Chats) */
+.fab{position:fixed;right:18px;bottom:104px;width:58px;height:58px;border-radius:50%;border:0;font-size:24px;color:#fff;background:linear-gradient(135deg,#8a2be2,#c040ff);box-shadow:0 0 22px #c040ffaa;z-index:20;}
+
+/* BOTTOM NAV */
+.bottom-nav{background:#0b0716;border-top:1px solid #241a40;padding:8px 0 28px;}
+.nav-btn{color:#8f86ad;}
+.nav-btn.active{color:#e040fb;text-shadow:0 0 10px #e040fb88;}
+.nav-btn .ic{font-size:22px;}
+
+/* CHAT HEADER */
+#chat .top{padding:10px 6px 10px 4px;background:#0d0820;border-bottom:1px solid #2a1d4d;}
+#chat .top .icon-btn{width:38px;height:38px;font-size:18px;}
+.peer b{font-weight:700;}
+.online{color:#cfc4ec;}
+
+/* CHAT BUBBLES */
+.messages{background:radial-gradient(circle at 50% 0%,#1d0f3a,#0a0616 70%);}
+.me{background:linear-gradient(135deg,#7b2ff7,#9d3cff);border-radius:20px 20px 6px 20px;}
+.them{background:#1c1530;border:0;border-radius:20px 20px 20px 6px;}
+
+/* COMPOSER */
+.composer{background:#0d0820;border-top:0;padding:10px 10px 28px;gap:8px;}
+.composer input{background:#1d1733;border:0;border-radius:28px;padding:14px 18px;}
+.composer button:not(.send-btn){background:transparent;border:0;color:#cfc4ec;font-size:20px;padding:4px;}
+
+/* SETTINGS LIST */
+.set-list{margin:8px 14px;background:#120c24;border:1px solid #2a1d4d;border-radius:18px;overflow:hidden;}
+.set-row{display:flex;align-items:center;gap:14px;width:100%;margin:0;padding:14px 16px;background:transparent;border:0;border-bottom:1px solid #22193d;color:#fff;font-size:15px;text-align:left;cursor:pointer;}
+.set-row:last-child{border-bottom:0;}
+.set-row[data-ic]::before{content:attr(data-ic);width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#1e1640;font-size:18px;flex-shrink:0;}
+.set-row > div{flex:1;}
+.set-row b{display:block;font-size:15px;font-weight:600;}
+.set-row small{display:block;color:#a99cd0;font-size:12px;margin-top:2px;}
+.set-row .chev{color:#8f86ad;font-size:22px;}
+.set-row input[type=checkbox]{width:20px;height:20px;accent-color:#c040ff;}
+.logout-btn{display:block;width:calc(100% - 28px);margin:16px 14px 6px;height:52px;border:0;border-radius:14px;background:linear-gradient(90deg,#7b2ff7,#5b3cff);color:#fff;font-size:16px;font-weight:700;}
