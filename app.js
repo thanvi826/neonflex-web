@@ -57,11 +57,7 @@ function note(text) {
 
 // Chat/user ke liye permission: dono members ko read, update, delete
 function perms(ids) {
-  return ids.flatMap((id) => [
-    Permission.read(Role.user(id)),
-    Permission.update(Role.user(id)),
-    Permission.delete(Role.user(id))
-  ]);
+  return [];
 }
 
 async function clearSession() {
