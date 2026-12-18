@@ -1,0 +1,52 @@
+/* ui-v9.css : Chat screen - bubbles, message box, purple send button */
+#messages .me,
+.bubble.me {
+  background: linear-gradient(135deg, #a855f7, #7e22ce);
+  color: #ffffff;
+  border-radius: 20px 20px 4px 20px;
+  box-shadow: 0 0 14px rgba(168, 85, 247, 0.6);
+  border: 1px solid #d8b4fe;
+}
+#messages .them,
+.bubble.them {
+  background: rgba(20, 12, 44, 0.92);
+  color: #ffffff;
+  border-radius: 20px 20px 20px 4px;
+  border: 1.5px solid #6d28d9;
+  box-shadow: 0 0 10px rgba(124, 58, 237, 0.35);
+}
+
+#msgInput {
+  height: 46px;
+  border-radius: 26px;
+  border: 1.5px solid #6d28d9;
+  background: rgba(20, 10, 45, 0.9);
+  color: #ffffff;
+  padding: 0 16px;
+  font-size: 15px;
+  outline: none;
+  box-shadow: 0 0 10px rgba(124, 58, 237, 0.35);
+}
+#msgInput::placeholder {
+  color: #a79bd6;
+}
+
+#sendBtn {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 2px solid #d946ef;
+  background: radial-gradient(circle at 50% 40%, #a855f7, #6d28d9);
+  color: #ffffff;
+  font-size: 20px;
+  box-shadow: 0 0 16px #d946ef;
+}
+
+#chatTitle {
+  color: #ffffff;
+  font-weight: 700;
+}
+#peerStatus {
+  color: #22c55e;
+  font-size: 13px;
+}
