@@ -1,0 +1,32 @@
+/* ui-v10.css : poster background (peeche), content upar, calls card fix */
+
+/* Purani image elements chhupao (ab background se kaam hoga) */
+#imgChats, #imgStatus, #imgCalls { display: none !important; }
+
+/* Chats screen background */
+#tab-chats {
+  background: linear-gradient(rgba(7,3,15,0.6), rgba(7,3,15,0.92)),
+              url('chats-empty.png') center 35% / 90% auto no-repeat;
+}
+
+/* Updates screen background */
+#tab-updates {
+  background: linear-gradient(rgba(7,3,15,0.6), rgba(7,3,15,0.92)),
+              url('status-empty.png') center 40% / 90% auto no-repeat;
+}
+
+/* Calls screen background */
+#tab-calls {
+  background: linear-gradient(rgba(7,3,15,0.6), rgba(7,3,15,0.92)),
+              url('calls-hero.png') center 85% / 100% auto no-repeat;
+}
+
+/* Calls: card ke andar ke nested box ka border/padding hatao (squeeze fix) */
+#tab-calls > div > div:not(:first-child) {
+  border: none !important;
+  box-shadow: none !important;
+  background: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  min-width: 0;
+}
