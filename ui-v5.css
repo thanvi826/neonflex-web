@@ -1,0 +1,62 @@
+/* ui-v5.css : reference design - tabs, bottom menu, watermark */
+.top-tabs {
+  border: 1.5px solid #a855f7;
+  border-radius: 30px;
+  background: rgba(20, 8, 45, 0.85);
+  box-shadow: 0 0 16px rgba(168, 85, 247, 0.5);
+}
+.top-tabs button {
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: 30px;
+  color: #c4b5fd;
+  font-weight: 600;
+}
+.top-tabs button.active {
+  color: #ffffff;
+  border-color: #22d3ee;
+  background: rgba(34, 211, 238, 0.12);
+  box-shadow: 0 0 16px #22d3ee;
+}
+
+.bottom-nav {
+  margin: 8px 8px 4px;
+  border: 1.5px solid #a855f7;
+  border-radius: 28px;
+  background: rgba(14, 6, 36, 0.92);
+  box-shadow: 0 0 18px rgba(168, 85, 247, 0.55), inset 0 0 14px rgba(168, 85, 247, 0.18);
+  display: flex;
+  justify-content: space-around;
+  padding: 8px 6px;
+}
+.bottom-nav button,
+.bottom-nav a {
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: 20px;
+  color: #b9a7e6;
+  font-size: 13px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 14px;
+}
+.bottom-nav .active,
+.bottom-nav button.active {
+  color: #ffffff;
+  border-color: #22d3ee;
+  background: rgba(34, 211, 238, 0.08);
+  box-shadow: 0 0 14px #22d3ee;
+}
+
+.watermark {
+  text-align: center;
+  color: #a78bfa;
+  font-size: 13px;
+  padding: 6px 0 10px;
+}
+.watermark b,
+.watermark span.heart {
+  color: #22d3ee;
+  }
