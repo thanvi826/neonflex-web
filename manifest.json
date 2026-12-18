@@ -1,0 +1,17 @@
+{
+  "name": "NeonFlex",
+  "short_name": "NeonFlex",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#070310",
+  "theme_color": "#070310",
+  "icons": [
+    {
+      "src": "logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
