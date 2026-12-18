@@ -1,0 +1,66 @@
+/* ui-v6.css : Chats screen - search bar, chat cards, floating button */
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 14px;
+}
+.search-box input {
+  flex: 1;
+  height: 48px;
+  border-radius: 26px;
+  border: 1.5px solid #6d28d9;
+  background: rgba(20, 10, 45, 0.85);
+  color: #ffffff;
+  padding: 0 18px;
+  font-size: 15px;
+  outline: none;
+  box-shadow: 0 0 10px rgba(124, 58, 237, 0.35);
+}
+.search-box input::placeholder {
+  color: #a79bd6;
+}
+.search-box button {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1.5px solid #a855f7;
+  background: rgba(20, 10, 45, 0.9);
+  color: #e9d5ff;
+  box-shadow: 0 0 12px rgba(168, 85, 247, 0.6);
+}
+
+#chatList > div,
+#chatList > a,
+#chatList > li {
+  margin: 0 14px 12px;
+  padding: 12px 14px;
+  border-radius: 22px;
+  border: 1.5px solid #a855f7;
+  background: linear-gradient(90deg, rgba(30, 12, 60, 0.9), rgba(12, 6, 30, 0.9));
+  box-shadow: 0 0 14px rgba(168, 85, 247, 0.45), inset 0 0 10px rgba(168, 85, 247, 0.12);
+  color: #ffffff;
+}
+#chatList .tick {
+  color: #60a5fa;
+  font-weight: 700;
+}
+#chatList .unread {
+  background: #22c55e;
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 2px 8px;
+  font-weight: 700;
+  box-shadow: 0 0 10px #22c55e;
+}
+
+.fab {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 2px solid #d946ef;
+  background: radial-gradient(circle at 50% 40%, #7e22ce, #3b0764);
+  box-shadow: 0 0 18px #d946ef, 0 0 30px rgba(34, 211, 238, 0.4);
+  font-size: 26px;
+  color: #ffffff;
+    }
